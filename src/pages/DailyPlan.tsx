@@ -7,7 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { DailyPlan as DailyPlanType, DailyTask, DSATopic } from '@/types';
 import { DSA_TOPICS, DIFFICULTIES } from '@/lib/constants';
 import { Calendar, Code2, BookOpen, RefreshCw, Sparkles, Check } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn, generateUUID } from '@/lib/utils';
 
 export default function DailyPlan() {
   const { dailyPlans, setDailyPlans, profile, stats, weaknessAnalysis } = useApp();
@@ -57,7 +57,7 @@ export default function DailyPlan() {
 
     const tasks: DailyTask[] = [
       {
-        id: crypto.randomUUID(),
+        id: generateUUID(),
         type: 'dsa',
         title: `Solve a ${diffLabel} ${topicLabel} problem`,
         description: `Practice ${topicLabel} concepts on LeetCode or HackerRank`,
@@ -67,7 +67,7 @@ export default function DailyPlan() {
         estimatedTime: difficulty === 'easy' ? 20 : difficulty === 'medium' ? 40 : 60,
       },
       {
-        id: crypto.randomUUID(),
+        id: generateUUID(),
         type: 'development',
         title: 'Development Task',
         description: devTask,
@@ -75,7 +75,7 @@ export default function DailyPlan() {
         estimatedTime: 60,
       },
       {
-        id: crypto.randomUUID(),
+        id: generateUUID(),
         type: 'revision',
         title: 'Review Previous Problems',
         description: 'Revisit 2-3 problems you solved earlier this week',
@@ -85,7 +85,7 @@ export default function DailyPlan() {
     ];
 
     const newPlan: DailyPlanType = {
-      id: crypto.randomUUID(),
+      id: generateUUID(),
       date: today,
       tasks,
       completionRate: 0,

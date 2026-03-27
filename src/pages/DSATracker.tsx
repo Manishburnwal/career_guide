@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { generateUUID } from '@/lib/utils';
 import { AppLayout } from '@/components/layout';
 import { useApp } from '@/contexts/AppContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -46,7 +47,7 @@ export default function DSATracker() {
     if (!name || !topic || !difficulty || !platform) return;
 
     const problem: DSAProblem = {
-      id: crypto.randomUUID(),
+      id: generateUUID(),
       name,
       topic: topic as DSATopic,
       difficulty: difficulty as Difficulty,

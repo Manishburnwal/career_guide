@@ -12,6 +12,7 @@ import {
   Trophy,
   ChevronLeft,
   ChevronRight,
+  Lightbulb,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -19,6 +20,7 @@ const navItems = [
   { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
   { icon: Target, label: 'Goals', path: '/goals' },
   { icon: Code2, label: 'DSA Tracker', path: '/dsa-tracker' },
+  { icon: Lightbulb, label: 'DSA Practice', path: '/dsa-problems' },
   { icon: Brain, label: 'Weakness Analyzer', path: '/weakness-analyzer' },
   { icon: Calendar, label: 'Daily Plan', path: '/daily-plan' },
   { icon: FolderKanban, label: 'Projects', path: '/projects' },

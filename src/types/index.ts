@@ -9,7 +9,7 @@ export interface UserProfile {
 }
 
 // DSA Problem Tracking
-export type DSATopic = 
+export type DSATopic =
   | 'arrays'
   | 'strings'
   | 'linked-lists'

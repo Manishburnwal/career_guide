@@ -1,4 +1,5 @@
 import { AppLayout } from '@/components/layout';
+import { generateUUID } from '@/lib/utils';
 import { useApp } from '@/contexts/AppContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -29,7 +30,7 @@ export default function Goals() {
     }
 
     const updatedProfile: UserProfile = {
-      id: profile?.id || crypto.randomUUID(),
+      id: profile?.id || generateUUID(),
       targetRole: targetRole as UserProfile['targetRole'],
       skillLevel: skillLevel as UserProfile['skillLevel'],
       targetTimeline: parseInt(targetTimeline) as UserProfile['targetTimeline'],

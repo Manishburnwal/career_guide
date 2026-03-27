@@ -6,7 +6,7 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Project } from '@/types';
 import { FolderKanban, Github, Star, Clock, ArrowRight, Plus, ExternalLink } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn, generateUUID } from '@/lib/utils';
 import { useState } from 'react';
 
 // Sample project suggestions based on role
@@ -149,7 +149,7 @@ export default function Projects() {
   const addProject = (project: Project) => {
     const newProject = {
       ...project,
-      id: crypto.randomUUID(),
+      id: generateUUID(),
       status: 'in-progress' as const,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),

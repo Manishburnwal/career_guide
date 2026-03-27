@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { TARGET_ROLES, SKILL_LEVELS, TIMELINES } from '@/lib/constants';
 import { UserProfile } from '@/types';
-import { cn } from '@/lib/utils';
+import { cn, generateUUID } from '@/lib/utils';
 import { ArrowLeft, ArrowRight, Check, Code2, Sparkles } from 'lucide-react';
 
 type Step = 'role' | 'skill' | 'timeline' | 'complete';
@@ -49,7 +49,7 @@ export default function Onboarding() {
     if (!selectedRole || !selectedSkill || !selectedTimeline) return;
 
     const profile: UserProfile = {
-      id: crypto.randomUUID(),
+      id: generateUUID(),
       targetRole: selectedRole,
       skillLevel: selectedSkill,
       targetTimeline: selectedTimeline,

@@ -6,7 +6,7 @@ import { Progress } from '@/components/ui/progress';
 import { FileText, Upload, CheckCircle, AlertTriangle, XCircle, Lightbulb } from 'lucide-react';
 import { useState, useRef } from 'react';
 import { ResumeAnalysis } from '@/types';
-import { cn } from '@/lib/utils';
+import { cn, generateUUID } from '@/lib/utils';
 
 export default function ResumeAnalyzer() {
   const { resumeAnalyses, addResumeAnalysis, profile } = useApp();
@@ -40,7 +40,7 @@ export default function ResumeAnalyzer() {
     const missingKeywords = targetKeywords.filter(k => !foundKeywords.includes(k));
 
     const analysis: ResumeAnalysis = {
-      id: crypto.randomUUID(),
+      id: generateUUID(),
       fileName: file.name,
       atsScore: Math.floor(Math.random() * 30) + 55, // 55-85
       keywordScore: Math.floor((foundKeywords.length / targetKeywords.length) * 100),

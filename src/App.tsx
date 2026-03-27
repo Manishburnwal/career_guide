@@ -14,6 +14,8 @@ import Projects from "./pages/Projects";
 import ResumeAnalyzer from "./pages/ResumeAnalyzer";
 import SkillGapScanner from "./pages/SkillGapScanner";
 import ReadinessScore from "./pages/ReadinessScore";
+import DSAPractice from "./pages/DSAPractice";
+import DSAProblemList from "./pages/DSAProblemList";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +32,9 @@ const App = () => (
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/goals" element={<Goals />} />
             <Route path="/dsa-tracker" element={<DSATracker />} />
+            <Route path="/dsa-problems" element={<DSAProblemList />} />
+            <Route path="/dsa-practice" element={<DSAPractice />} />
+            <Route path="/dsa-practice/:problemId" element={<DSAPractice />} />
             <Route path="/weakness-analyzer" element={<WeaknessAnalyzer />} />
             <Route path="/daily-plan" element={<DailyPlan />} />
             <Route path="/projects" element={<Projects />} />

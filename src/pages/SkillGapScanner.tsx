@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Search, Target, Clock, TrendingUp, AlertCircle } from 'lucide-react';
 import { useState } from 'react';
 import { SkillGap, SkillGapAnalysis } from '@/types';
-import { cn } from '@/lib/utils';
+import { cn, generateUUID } from '@/lib/utils';
 import { TARGET_ROLES } from '@/lib/constants';
 
 const COMMON_ROLES = [
@@ -82,7 +82,7 @@ export default function SkillGapScanner() {
     );
 
     const analysis: SkillGapAnalysis = {
-      id: crypto.randomUUID(),
+      id: generateUUID(),
       targetRole: roleInfo?.label || 'Custom Role',
       jobDescription: jobDescription || undefined,
       gaps,
